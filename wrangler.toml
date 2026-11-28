@@ -4,6 +4,6 @@ pages_build_output_dir = "./"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "pickleball-buddies-qatar"
-database_id = "6126f705-fd80-4f34-8957-4198f5f1271c"
+database_name = "pbb-community-db"
+database_id = "572e6bb8-2e94-4580-8d30-2aae7f45f5ac"
 migrations_dir = "migrations"
