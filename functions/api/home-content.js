@@ -70,18 +70,32 @@ function validSponsors(items) {
   );
 }
 
-function validMedia(items, max) {
+function validMedia(items, max, allowAlbum = false) {
   return Array.isArray(items) && items.length <= max && items.every((item) =>
     item && typeof item === "object" && typeof item.id === "string" && item.id.length <= 80 &&
     validKey(item.key) && typeof item.alt === "string" && item.alt.length <= 180 &&
-    typeof item.caption === "string" && item.caption.length <= 120
+    typeof item.caption === "string" && item.caption.length <= 120 &&
+    (!allowAlbum || item.albumId == null || (typeof item.albumId === "string" && item.albumId.length <= 80))
+  );
+}
+
+function validAlbums(items) {
+  return Array.isArray(items) && items.length <= 50 && items.every((album) =>
+    album && typeof album === "object" &&
+    typeof album.id === "string" && album.id.length > 0 && album.id.length <= 80 &&
+    typeof album.title === "string" && album.title.trim().length > 0 && album.title.length <= 100 &&
+    (album.eventDate == null || (typeof album.eventDate === "string" && album.eventDate.length <= 20)) &&
+    (album.description == null || (typeof album.description === "string" && album.description.length <= 300)) &&
+    (album.createdAt == null || (typeof album.createdAt === "string" && album.createdAt.length <= 40))
   );
 }
 
 function validateContent(content) {
   if (!content || typeof content !== "object" ||
       !validMedia(content.heroImages || [], 12) ||
-      !validMedia(content.galleryImages || [], 24) ||
+      !validMedia(content.galleryImages || [], 300, true) ||
+      !validAlbums(content.galleryAlbums || []) ||
+      (content.galleryImages || []).some((photo) => photo.albumId != null && !(content.galleryAlbums || []).some((album) => album.id === photo.albumId)) ||
       !Array.isArray(content.posts) || content.posts.length > 50 ||
       (content.sponsors != null && !validSponsors(content.sponsors))) return false;
   return content.posts.every((post) => post && typeof post === "object" &&
@@ -101,7 +115,7 @@ export async function onRequestGet({ env }) {
     const state = JSON.parse(row.state_json);
     const content = state.homepageContent || { heroImages: [], galleryImages: [], posts: [] };
     return json({
-      content: { ...content, sponsors: Array.isArray(content.sponsors) ? content.sponsors : DEFAULT_SPONSORS },
+      content: { ...content, galleryAlbums: Array.isArray(content.galleryAlbums) ? content.galleryAlbums : [], sponsors: Array.isArray(content.sponsors) ? content.sponsors : DEFAULT_SPONSORS },
       updatedAt: row.updated_at,
     });
   } catch (error) {
@@ -136,11 +150,12 @@ export async function onRequestPost({ request, env }) {
     state.homepageContent = {
       heroImages: content.heroImages || [],
       galleryImages: content.galleryImages || [],
+      galleryAlbums: content.galleryAlbums || [],
       posts: content.posts || [],
       sponsors: content.sponsors || state.homepageContent?.sponsors || DEFAULT_SPONSORS,
     };
     const serializedContent = JSON.stringify(state.homepageContent);
-    if (new TextEncoder().encode(serializedContent).byteLength > 80_000) return json({ error: "Homepage content metadata is too large." }, 413);
+    if (new TextEncoder().encode(serializedContent).byteLength > 200_000) return json({ error: "Homepage content metadata is too large." }, 413);
     const serialized = JSON.stringify(state);
     if (new TextEncoder().encode(serialized).byteLength > 900_000) return json({ error: "Shared state is too large to save." }, 413);
     try {

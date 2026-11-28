@@ -551,6 +551,62 @@ button, .btn, .nav-admin, .manager-close, .manager-secondary, .manager-primary, 
 .community-modal[hidden]{display:none}.community-modal{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:18px}.community-modal-backdrop{position:absolute;inset:0;background:#081426bb;backdrop-filter:blur(4px)}.community-modal-panel{position:relative;width:min(100%,520px);padding:30px 24px 22px;border-radius:20px;background:#fff;box-shadow:0 25px 80px #0005;text-align:center}.community-modal-close{position:absolute;right:12px;top:8px;border:0;background:transparent;font-size:30px;color:#536174;cursor:pointer}.community-modal-panel h2{color:#142b49;margin:5px 0}.community-modal-panel>p{color:#647084;font-size:13px}.community-modal-carousel{display:grid;min-height:235px;margin-top:14px}.community-modal-slide{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .65s ease,visibility .65s ease;pointer-events:none}.community-modal-slide.active{opacity:1;visibility:visible;pointer-events:auto}.community-modal-mark{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#142b49;color:#f0c75e;font-size:26px;font-weight:950}.community-modal-slide h3{margin:13px 0 4px;color:#142b49}.community-modal-slide p{color:#647084;font-size:13px}.community-modal-slide a{display:inline-block;margin-top:10px;padding:12px 18px;border-radius:9px;background:#142b49;color:#fff;text-decoration:none;font-size:12px;font-weight:900}.community-modal-controls{display:flex;align-items:center;justify-content:center;gap:18px}.community-modal-controls button{border:0;border-radius:50%;width:34px;height:34px;background:#eef1f5;color:#142b49;font-size:22px}.community-modal-controls div{display:flex;gap:8px}.community-modal-controls span{width:8px;height:8px;border-radius:50%;background:#cbd2dc}.community-modal-controls span.active{background:#a51f43}
 @media(max-width:600px){.community-modal-panel{padding:28px 18px 20px}}
 
+
+/* PBB Community event albums and per-album carousels. */
+.community-albums{display:grid;gap:16px;width:min(100%,1120px);margin:0 auto}
+.community-album{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 12px 34px rgba(16,29,54,.07)}
+.community-album>summary{display:grid;grid-template-columns:116px minmax(0,1fr) auto;align-items:center;gap:16px;padding:13px 18px;cursor:pointer;list-style:none;background:linear-gradient(110deg,#fff 0%,#f8f9fb 100%)}
+.community-album>summary::-webkit-details-marker{display:none}
+.community-album>summary::after{content:'＋';display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--gold);font-size:22px;font-weight:700;transition:transform .2s}
+.community-album[open]>summary::after{content:'−';transform:rotate(180deg)}
+.community-album-cover{width:116px;height:78px;object-fit:cover;border-radius:10px;background:#e9edf2}
+.community-album-summary-copy{min-width:0}
+.community-album-summary-copy strong{display:block;color:var(--navy);font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.community-album-summary-copy span{display:block;color:var(--muted);font-size:11px;margin-top:5px;line-height:1.4}
+.community-album-summary-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:7px}
+.community-album-chip{display:inline-flex!important;align-items:center;border-radius:99px;padding:4px 8px;background:var(--gold-soft);color:var(--navy)!important;font-size:9px!important;font-weight:900}
+.community-album-body{padding:0 18px 18px;border-top:1px solid #edf0f4}
+.community-album-description{margin:13px 0;color:var(--muted);font-size:12px;line-height:1.55;white-space:pre-wrap}
+.community-album-carousel{position:relative;margin-top:14px;overflow:hidden;border-radius:14px;background:#0b1529}
+.community-album-stage{position:relative}
+.community-album-open{display:block;position:relative;width:100%;height:clamp(220px,36vw,410px);padding:0;border:0;background:#0b1529;cursor:zoom-in;overflow:hidden;color:#fff}
+.community-album-open img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .55s ease,opacity .25s ease}
+.community-album-open:hover img{transform:scale(1.02)}
+.community-album-zoom{position:absolute;right:13px;bottom:13px;padding:8px 12px;border:1px solid #ffffff70;border-radius:99px;background:#081426bd;color:#fff;font-size:10px;font-weight:850}
+.community-album-nav{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid #ffffff8c;border-radius:50%;background:#081426a8;color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.community-album-nav.prev{left:12px}.community-album-nav.next{right:12px}
+.community-album-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;background:#fff}
+.community-album-caption strong{display:block;color:var(--navy);font-size:13px}
+.community-album-caption span{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.community-album-caption small{flex:0 0 auto;color:var(--navy);font-size:10px;font-weight:900;font-variant-numeric:tabular-nums}
+.community-album-dots{display:flex;align-items:center;justify-content:center;gap:6px;min-height:23px;padding:5px 10px 9px;background:#fff}
+.community-album-dots button{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:#cbd2dc;cursor:pointer}
+.community-album-dots button.active{width:20px;background:var(--burgundy)}
+.community-album-empty{padding:28px 16px;border:1px dashed #cbd2dc;border-radius:12px;color:var(--muted);font-size:12px;text-align:center;background:#fafbfc}
+.album-manager-list{display:grid;gap:8px;margin-top:12px}
+.album-manager-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fafbfc}
+.album-manager-item strong{display:block;color:var(--navy);font-size:11px}
+.album-manager-item span{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.album-manager-actions{display:flex;gap:6px;flex-shrink:0}
+.album-manager-actions button{border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--navy);padding:7px 9px;font-size:10px;font-weight:800;cursor:pointer}
+.album-manager-actions button.delete{border-color:#e8c3cc;background:#fff7f9;color:#8a1539}
+.bulk-upload-note{padding:10px 12px;border-radius:9px;background:#f5f7fa;color:var(--muted);font-size:10px;line-height:1.5;margin-top:10px}
+@media(max-width:620px){
+ .community-album>summary{grid-template-columns:78px minmax(0,1fr) 30px;gap:10px;padding:10px}
+ .community-album-cover{width:78px;height:65px}
+ .community-album-summary-copy strong{font-size:13px}
+ .community-album-summary-copy span{font-size:10px}
+ .community-album>summary::after{width:30px;height:30px;font-size:19px}
+ .community-album-body{padding:0 10px 12px}
+ .community-album-open{height:clamp(190px,58vw,330px)}
+ .community-album-nav{width:36px;height:36px;font-size:24px}
+ .community-album-caption{padding:9px 10px}
+ .album-manager-item{align-items:flex-start;flex-direction:column}
+ .album-manager-actions{width:100%}
+ .album-manager-actions button{flex:1}
+}
+@media(prefers-reduced-motion:reduce){.community-album-open img,.community-album>summary::after{transition:none}}
+
 /* PBB Community interactive photo carousel and enlarged lightbox. */
 .community-photo-carousel{width:min(100%,1040px);margin:0 auto}
 .community-photo-stage{position:relative;overflow:hidden;border-radius:22px;background:#0b1529;box-shadow:0 18px 48px rgba(16,29,54,.16);border:1px solid rgba(16,29,54,.1)}
@@ -628,17 +684,33 @@ button, .btn, .nav-admin, .manager-close, .manager-secondary, .manager-primary, 
       <div class="manager-save-note">Changes are published to the live homepage for everyone. Photos and announcements use the existing club database. Large photos are automatically compressed before upload; animated GIFs must already be 1.7 MB or smaller.</div>
       <div class="manager-columns">
         <section class="manager-card" aria-labelledby="homePhotosHeading">
-          <h3 id="homePhotosHeading">Homepage photos</h3>
-          <p>Every upload is labelled by where it appears. Choose the rotating homepage photo carousel, the PBB Community photo carousel, or both.</p>
-          <form id="homePhotoForm">
+          <h3 id="homePhotosHeading">Homepage photos &amp; event albums</h3>
+          <p>Create an album for each event, then add several photos at once. Each public album expands into its own rotating carousel.</p>
+          <div class="manager-library">
+            <div class="library-heading"><h3>Event albums</h3><span class="media-count" id="homeAlbumCount">0 albums</span></div>
+            <form id="homeAlbumForm" class="manager-card" style="padding:14px;margin-top:12px;box-shadow:none">
+              <input id="homeAlbumId" type="hidden">
+              <div class="manager-form-grid">
+                <div class="manager-field"><label for="homeAlbumTitle">Event / album name</label><input id="homeAlbumTitle" class="manager-input" maxlength="100" required placeholder="e.g. PBB Club Championship"></div>
+                <div class="manager-field"><label for="homeAlbumDate">Event date</label><input id="homeAlbumDate" class="manager-input" type="date"></div>
+                <div class="manager-field full"><label for="homeAlbumDescription">Short description (optional)</label><input id="homeAlbumDescription" class="manager-input" maxlength="300" placeholder="A short note about this event"></div>
+              </div>
+              <div class="manager-actions"><button type="submit" class="manager-primary" id="homeAlbumSubmit">Create event album</button><button type="button" class="manager-secondary" id="homeAlbumCancel" hidden>Cancel edit</button></div>
+              <p class="manager-message" id="homeAlbumStatus" role="status" aria-live="polite"></p>
+            </form>
+            <div class="album-manager-list" id="homeAlbumList"><div class="post-empty">No event albums created yet.</div></div>
+          </div>
+          <form id="homePhotoForm" style="margin-top:18px">
             <div class="manager-form-grid">
-              <div class="manager-field full"><label for="homePhotoFile">Choose image</label><input id="homePhotoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required></div>
-              <div class="manager-field"><label for="homePhotoPlacement">Where should this photo appear?</label><select id="homePhotoPlacement"><option value="hero">Homepage photo carousel (rotating)</option><option value="gallery">PBB Community photo carousel (rotating)</option><option value="both">Both: homepage and PBB Community carousels</option></select></div>
-              <div class="manager-field"><label for="homePhotoTitle">Photo title</label><input id="homePhotoTitle" maxlength="80" required placeholder="e.g. Friday club session"></div>
-              <div class="manager-field full"><label for="homePhotoCaption">Short caption</label><input id="homePhotoCaption" maxlength="120" placeholder="A short line shown under the photo"></div>
-              <div class="manager-field full"><label for="homePhotoAlt">Image description (accessibility)</label><input id="homePhotoAlt" maxlength="180" required placeholder="Describe what is visible in the photo"></div>
+              <div class="manager-field full"><label for="homePhotoFile">Choose photos (you can select multiple)</label><input id="homePhotoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple required></div>
+              <div class="manager-field"><label for="homePhotoPlacement">Where should these photos appear?</label><select id="homePhotoPlacement"><option value="gallery">PBB Community event album</option><option value="hero">Homepage photo carousel only</option><option value="both">Both: homepage and event album</option></select></div>
+              <div class="manager-field"><label for="homePhotoAlbum">Event album</label><select id="homePhotoAlbum" class="manager-input"><option value="">Choose an event album</option></select></div>
+              <div class="manager-field"><label for="homePhotoTitle">Photo title (optional)</label><input id="homePhotoTitle" maxlength="80" placeholder="Used when uploading a single photo"></div>
+              <div class="manager-field"><label for="homePhotoCaption">Shared caption (optional)</label><input id="homePhotoCaption" maxlength="120" placeholder="A caption applied to this batch"></div>
+              <div class="manager-field full"><label for="homePhotoAlt">Image description (optional)</label><input id="homePhotoAlt" maxlength="180" placeholder="Used for a single photo; bulk uploads use each filename"></div>
             </div>
-            <div class="manager-actions"><button type="submit" class="manager-primary">Upload &amp; publish photo</button></div>
+            <div class="bulk-upload-note">Bulk uploads are processed one image at a time and published together. Large photos are compressed automatically. Each image must be under 1.7 MB after compression; animated GIFs must already fit. Up to 50 images per batch and 300 community photos total.</div>
+            <div class="manager-actions"><button type="submit" class="manager-primary" id="homePhotoSubmit">Upload &amp; publish photos</button></div>
             <p class="manager-message" id="homePhotoStatus" role="status" aria-live="polite"></p>
           </form>
           <div class="manager-library">
@@ -720,23 +792,8 @@ button, .btn, .nav-admin, .manager-close, .manager-secondary, .manager-primary, 
           <h2 class="rule-title">The PBB Community</h2>
           <p>Play together, learn from one another and build friendships on and off the court.</p>
         </div>
-        <div class="community-photo-carousel" id="communityPhotoCarousel" aria-label="PBB community photo carousel">
-          <div class="community-photo-stage">
-            <button type="button" class="community-photo-open" id="communityPhotoOpen" aria-label="Enlarge current PBB community photo">
-              <img id="communityPhotoImage" src="" alt="PBB community photo">
-              <span class="community-photo-zoom-hint"><span aria-hidden="true">⌕</span> Click to enlarge</span>
-            </button>
-            <button type="button" class="community-photo-nav community-photo-prev" id="communityPhotoPrev" aria-label="Previous community photo">‹</button>
-            <button type="button" class="community-photo-nav community-photo-next" id="communityPhotoNext" aria-label="Next community photo">›</button>
-          </div>
-          <div class="community-photo-caption">
-            <div><strong id="communityPhotoTitle">PBB Community</strong><span id="communityPhotoCaption">Moments on and off the court</span></div>
-            <span class="community-photo-count" id="communityPhotoCount">1 / 1</span>
-          </div>
-          <div class="community-photo-footer">
-            <div class="community-photo-dots" id="communityPhotoDots" aria-label="Choose community photo"></div>
-            <span>Photos rotate automatically · Select a photo to view it larger</span>
-          </div>
+        <div class="community-albums" id="communityAlbums" aria-label="PBB community event photo albums">
+          <div class="post-empty">Community event albums will appear here.</div>
         </div>
         <div class="gallery-source" id="communityGallerySource" hidden aria-hidden="true">
 <div class="gallery-grid">
@@ -885,14 +942,7 @@ button, .btn, .nav-admin, .manager-close, .manager-secondary, .manager-primary, 
       let heroPaused = false;
       let imageSwapTimeout = null;
 
-      const galleryImage = document.getElementById('communityPhotoImage');
-      const galleryTitle = document.getElementById('communityPhotoTitle');
-      const galleryCaption = document.getElementById('communityPhotoCaption');
-      const galleryCount = document.getElementById('communityPhotoCount');
-      const galleryDots = document.getElementById('communityPhotoDots');
-      const galleryOpen = document.getElementById('communityPhotoOpen');
-      const galleryPrev = document.getElementById('communityPhotoPrev');
-      const galleryNext = document.getElementById('communityPhotoNext');
+      const albumsRoot = document.getElementById('communityAlbums');
       const lightbox = document.getElementById('communityPhotoLightbox');
       const lightboxImage = document.getElementById('communityPhotoLightboxImage');
       const lightboxTitle = document.getElementById('communityPhotoLightboxTitle');
@@ -901,11 +951,9 @@ button, .btn, .nav-admin, .manager-close, .manager-secondary, .manager-primary, 
       const lightboxClose = document.getElementById('communityPhotoLightboxClose');
       const lightboxPrev = document.getElementById('communityPhotoLightboxPrev');
       const lightboxNext = document.getElementById('communityPhotoLightboxNext');
-      let gallerySlides = defaultGallery.slice();
-      let galleryActive = 0;
-      let galleryTimer = null;
-      let galleryPaused = false;
-      let gallerySwapTimeout = null;
+      const activeAlbumTimers = new Set();
+      let activeLightboxState = null;
+      let returnFocusTo = null;
       let priorBodyOverflow = '';
       const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       function stopHeroTimer(){window.clearInterval(timer);timer=null;}
@@ -913,79 +961,116 @@ button, .btn, .nav-admin, .manager-close, .manager-secondary, .manager-primary, 
         stopHeroTimer();
         if(slides.length>1&&!heroPaused&&!reduceMotion())timer=window.setInterval(()=>showSlide(active+1,false),6500);
       }
-
       const mediaUrl = key => '/media/' + encodeURIComponent(key);
       const makeText = (tag, text, className) => { const el=document.createElement(tag); el.textContent=text || ''; if(className)el.className=className; return el; };
-      function stopGalleryTimer(){window.clearInterval(galleryTimer);galleryTimer=null;}
-      function startGalleryTimer(){
-        stopGalleryTimer();
-        if(gallerySlides.length>1&&!galleryPaused&&lightbox.hidden&&!reduceMotion())galleryTimer=window.setInterval(()=>showGallerySlide(galleryActive+1,false),5600);
+      function stopAlbumTimer(state){if(state?.timer){window.clearInterval(state.timer);state.timer=null;activeAlbumTimers.delete(state);}}
+      function startAlbumTimer(state){
+        stopAlbumTimer(state);
+        if(state && state.details.open && state.slides.length>1 && !state.paused && !(activeLightboxState===state&&!lightbox.hidden) && !reduceMotion()){
+          state.timer=window.setInterval(()=>showAlbumSlide(state,state.index+1,false),5600);activeAlbumTimers.add(state);
+        }
       }
-      function updateGalleryLightbox(slide){
-        if(!slide)return;
+      function makeAlbumSlide(photo,album){return {src:mediaUrl(photo.key),alt:photo.alt||photo.title||album.title,title:photo.title||photo.caption||album.title,caption:photo.caption||'',albumTitle:album.title};}
+      function showAlbumSlide(state,index,resetTimer=true){
+        if(!state?.slides?.length)return;
+        state.index=(index+state.slides.length)%state.slides.length;
+        const slide=state.slides[state.index];
+        state.image.style.opacity='0';
+        const swap=()=>{state.image.src=slide.src;state.image.alt=slide.alt||'PBB community photo';requestAnimationFrame(()=>{state.image.style.opacity='1';});};
+        window.clearTimeout(state.swapTimer);state.swapTimer=window.setTimeout(swap,reduceMotion()?0:140);
+        state.title.textContent=slide.title||state.album.title;
+        state.caption.textContent=slide.caption||slide.albumTitle||'';
+        state.count.textContent=(state.index+1)+' / '+state.slides.length;
+        [...state.dots.children].forEach((dot,i)=>{dot.classList.toggle('active',i===state.index);dot.setAttribute('aria-pressed',String(i===state.index));});
+        state.openButton.setAttribute('aria-label','Enlarge '+(slide.title||state.album.title)+' photo');
+        state.prev.hidden=state.next.hidden=state.slides.length<2;
+        if(activeLightboxState===state&&!lightbox.hidden)updateLightboxFromState(state);
+        if(resetTimer)startAlbumTimer(state);
+      }
+      function updateLightboxFromState(state){
+        const slide=state?.slides?.[state.index];if(!slide)return;
         lightboxImage.src=slide.src;lightboxImage.alt=slide.alt||'PBB community photo';
-        lightboxTitle.textContent=slide.title||'PBB Community';lightboxText.textContent=slide.caption||'';
-        lightboxCount.textContent=(galleryActive+1)+' / '+gallerySlides.length;
+        lightboxTitle.textContent=slide.albumTitle||state.album.title||'PBB Community';
+        lightboxText.textContent=[slide.title,slide.caption].filter(Boolean).join(' · ');
+        lightboxCount.textContent=(state.index+1)+' / '+state.slides.length;
+        lightboxPrev.hidden=lightboxNext.hidden=state.slides.length<2;
       }
-      function showGallerySlide(index, resetTimer=true){
-        if(!gallerySlides.length)return;
-        galleryActive=(index+gallerySlides.length)%gallerySlides.length;
-        const slide=gallerySlides[galleryActive];
-        window.clearTimeout(gallerySwapTimeout);
-        galleryImage.style.opacity='0';
-        gallerySwapTimeout=window.setTimeout(()=>{
-          galleryImage.src=slide.src;galleryImage.alt=slide.alt||'PBB community photo';
-          requestAnimationFrame(()=>{galleryImage.style.opacity='1';});
-        },reduceMotion()?0:180);
-        galleryTitle.textContent=slide.title||'PBB Community';
-        galleryCaption.textContent=slide.caption||'';
-        galleryCount.textContent=(galleryActive+1)+' / '+gallerySlides.length;
-        [...galleryDots.children].forEach((dot,i)=>{dot.classList.toggle('active',i===galleryActive);dot.setAttribute('aria-pressed',String(i===galleryActive));});
-        galleryOpen.setAttribute('aria-label','Enlarge photo '+(galleryActive+1)+': '+(slide.title||'PBB community'));
-        galleryPrev.hidden=gallerySlides.length<2;galleryNext.hidden=gallerySlides.length<2;
-        lightboxPrev.hidden=gallerySlides.length<2;lightboxNext.hidden=gallerySlides.length<2;
-        if(!lightbox.hidden)updateGalleryLightbox(slide);
-        if(resetTimer)startGalleryTimer();
+      function openAlbumLightbox(state){
+        if(!state?.slides?.length)return;
+        activeLightboxState=state;returnFocusTo=state.openButton;state.paused=true;stopAlbumTimer(state);
+        priorBodyOverflow=document.body.style.overflow;updateLightboxFromState(state);lightbox.hidden=false;document.body.style.overflow='hidden';lightboxClose.focus();
+      }
+      function closeAlbumLightbox(){
+        if(lightbox.hidden)return;
+        const state=activeLightboxState;lightbox.hidden=true;activeLightboxState=null;document.body.style.overflow=priorBodyOverflow;
+        if(state){state.paused=false;startAlbumTimer(state);}
+        if(returnFocusTo?.isConnected)returnFocusTo.focus();returnFocusTo=null;
       }
       function renderGallery(content){
-        const photos=Array.isArray(content.galleryImages)&&content.galleryImages.length?content.galleryImages:null;
-        gallerySlides=photos?photos.map(photo=>({src:mediaUrl(photo.key),alt:photo.alt,title:photo.title||photo.caption||'PBB community',caption:photo.caption||''})):defaultGallery.slice();
-        galleryActive=0;galleryDots.replaceChildren();
-        gallerySlides.forEach((slide,index)=>{
-          const dot=document.createElement('button');dot.type='button';dot.className='community-photo-dot'+(index===0?' active':'');
-          dot.setAttribute('aria-label','Show community photo '+(index+1));dot.setAttribute('aria-pressed',String(index===0));
-          dot.addEventListener('click',()=>showGallerySlide(index));galleryDots.append(dot);
+        activeAlbumTimers.forEach(state=>stopAlbumTimer(state));activeAlbumTimers.clear();
+        albumsRoot.replaceChildren();
+        const photos=Array.isArray(content.galleryImages)?content.galleryImages:[];
+        const albums=Array.isArray(content.galleryAlbums)?content.galleryAlbums:[];
+        const groups=albums.map(album=>({album,photos:photos.filter(photo=>photo.albumId===album.id)}));
+        const unassigned=photos.filter(photo=>!photo.albumId||!albums.some(album=>album.id===photo.albumId));
+        if(unassigned.length||(!groups.length&&!photos.length)){
+          groups.push({album:{id:'community-moments',title:'Community Moments',eventDate:'',description:'Moments on and off the court',createdAt:''},photos:unassigned.length?unassigned:defaultGallery.map((photo,index)=>({id:'default-'+index,key:null,src:photo.src,alt:photo.alt,title:photo.title,caption:photo.caption}))});
+        }
+        groups.sort((a,b)=>{
+          if(a.album.id==='community-moments')return 1;if(b.album.id==='community-moments')return -1;
+          return String(b.album.eventDate||b.album.createdAt||'').localeCompare(String(a.album.eventDate||a.album.createdAt||''));
         });
-        if(galleryNote)galleryNote.hidden=!!photos;
-        showGallerySlide(0,false);startGalleryTimer();
+        if(!groups.length){albumsRoot.append(makeText('div','Event photo albums will appear here.','post-empty'));return;}
+        groups.forEach((group,groupIndex)=>{
+          const album=group.album;
+          const slides=group.photos.map(photo=>photo.key?makeAlbumSlide(photo,album):({src:photo.src,alt:photo.alt,title:photo.title,caption:photo.caption,albumTitle:album.title}));
+          const details=document.createElement('details');details.className='community-album';
+          const summary=document.createElement('summary');
+          const cover=document.createElement('img');cover.className='community-album-cover';cover.alt='';cover.loading='lazy';
+          if(group.photos[0]?.key)cover.src=mediaUrl(group.photos[0].key);else if(group.photos[0]?.src)cover.src=group.photos[0].src;
+          else cover.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22232%22 height=%22156%22 viewBox=%220 0 232 156%22%3E%3Crect width=%22232%22 height=%22156%22 fill=%22%23e9edf2%22/%3E%3Cpath d=%22M78 95l22-24 18 18 18-25 22 31z%22 fill=%22%23b5c0cf%22/%3E%3Ccircle cx=%22104%22 cy=%2254%22 r=%2210%22 fill=%22%23b5c0cf%22/%3E%3C/svg%3E';
+          const summaryCopy=makeText('div',undefined,'community-album-summary-copy');
+          summaryCopy.append(makeText('strong',album.title||'PBB Event'));
+          const dateLabel=album.eventDate?new Date(album.eventDate+'T12:00:00').toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'Community photo album';
+          summaryCopy.append(makeText('span',dateLabel));
+          const meta=makeText('div',undefined,'community-album-summary-meta');meta.append(makeText('span',slides.length+' '+(slides.length===1?'photo':'photos'),'community-album-chip'));
+          summaryCopy.append(meta);summary.append(cover,summaryCopy);
+          const body=makeText('div',undefined,'community-album-body');
+          if(album.description)body.append(makeText('p',album.description,'community-album-description'));
+          if(!slides.length){body.append(makeText('div','No photos have been added to this album yet.','community-album-empty'));}
+          else{
+            const carousel=makeText('div',undefined,'community-album-carousel');
+            const stage=makeText('div',undefined,'community-album-stage');
+            const openButton=document.createElement('button');openButton.type='button';openButton.className='community-album-open';openButton.setAttribute('aria-label','Enlarge album photo');
+            const image=document.createElement('img');image.alt='PBB community photo';image.loading='lazy';
+            const zoom=makeText('span','Click to enlarge','community-album-zoom');openButton.append(image,zoom);
+            const prev=makeText('button','‹','community-album-nav prev');prev.type='button';prev.setAttribute('aria-label','Previous photo in '+album.title);
+            const next=makeText('button','›','community-album-nav next');next.type='button';next.setAttribute('aria-label','Next photo in '+album.title);
+            stage.append(openButton,prev,next);carousel.append(stage);
+            const caption=makeText('div',undefined,'community-album-caption');const copy=makeText('div');const title=makeText('strong',album.title);const captionText=makeText('span','');const count=makeText('small','1 / '+slides.length);copy.append(title,captionText);caption.append(copy,count);carousel.append(caption);
+            const dots=makeText('div',undefined,'community-album-dots');dots.setAttribute('aria-label','Choose a photo in '+album.title);
+            const state={album,slides,details,index:0,timer:null,swapTimer:null,paused:false,image,title,caption:captionText,count,dots,openButton,prev,next};
+            slides.forEach((slide,index)=>{const dot=document.createElement('button');dot.type='button';dot.className=index===0?'active':'';dot.setAttribute('aria-label','Show photo '+(index+1)+' of '+slides.length);dot.setAttribute('aria-pressed',String(index===0));dot.addEventListener('click',()=>showAlbumSlide(state,index));dots.append(dot);});
+            carousel.append(dots);body.append(carousel);
+            openButton.addEventListener('click',()=>openAlbumLightbox(state));
+            prev.addEventListener('click',()=>showAlbumSlide(state,state.index-1));next.addEventListener('click',()=>showAlbumSlide(state,state.index+1));
+            carousel.addEventListener('mouseenter',()=>{state.paused=true;stopAlbumTimer(state);});
+            carousel.addEventListener('mouseleave',()=>{state.paused=false;startAlbumTimer(state);});
+            details.addEventListener('toggle',()=>{if(details.open)startAlbumTimer(state);else stopAlbumTimer(state);});
+            showAlbumSlide(state,0,false);
+          }
+          details.append(summary,body);albumsRoot.append(details);
+        });
       }
-      function openPhotoLightbox(){
-        if(!gallerySlides.length)return;
-        priorBodyOverflow=document.body.style.overflow;galleryPaused=true;stopGalleryTimer();
-        updateGalleryLightbox(gallerySlides[galleryActive]);lightbox.hidden=false;document.body.style.overflow='hidden';
-        lightboxClose.focus();
-      }
-      function closePhotoLightbox(){
-        if(lightbox.hidden)return;
-        lightbox.hidden=true;document.body.style.overflow=priorBodyOverflow;galleryPaused=false;startGalleryTimer();galleryOpen.focus();
-      }
-      galleryOpen.addEventListener('click',openPhotoLightbox);
-      galleryPrev.addEventListener('click',()=>showGallerySlide(galleryActive-1));
-      galleryNext.addEventListener('click',()=>showGallerySlide(galleryActive+1));
-      lightboxPrev.addEventListener('click',()=>showGallerySlide(galleryActive-1,false));
-      lightboxNext.addEventListener('click',()=>showGallerySlide(galleryActive+1,false));
-      lightboxClose.addEventListener('click',closePhotoLightbox);
-      lightbox.querySelectorAll('[data-photo-close]').forEach(button=>button.addEventListener('click',closePhotoLightbox));
-      const galleryStage=document.getElementById('communityPhotoCarousel');
-      galleryStage.addEventListener('mouseenter',()=>{galleryPaused=true;stopGalleryTimer();});
-      galleryStage.addEventListener('mouseleave',()=>{galleryPaused=false;startGalleryTimer();});
-      galleryStage.addEventListener('focusin',()=>{galleryPaused=true;stopGalleryTimer();});
-      galleryStage.addEventListener('focusout',event=>{if(!galleryStage.contains(event.relatedTarget)){galleryPaused=false;startGalleryTimer();}});
+      lightboxPrev.addEventListener('click',()=>{if(activeLightboxState)showAlbumSlide(activeLightboxState,activeLightboxState.index-1,false);});
+      lightboxNext.addEventListener('click',()=>{if(activeLightboxState)showAlbumSlide(activeLightboxState,activeLightboxState.index+1,false);});
+      lightboxClose.addEventListener('click',closeAlbumLightbox);
+      lightbox.querySelectorAll('[data-photo-close]').forEach(button=>button.addEventListener('click',closeAlbumLightbox));
       document.addEventListener('keydown',event=>{
         if(lightbox.hidden)return;
-        if(event.key==='Escape'){event.preventDefault();closePhotoLightbox();}
-        else if(event.key==='ArrowLeft'){event.preventDefault();showGallerySlide(galleryActive-1,false);}
-        else if(event.key==='ArrowRight'){event.preventDefault();showGallerySlide(galleryActive+1,false);}
+        if(event.key==='Escape'){event.preventDefault();closeAlbumLightbox();}
+        else if(event.key==='ArrowLeft'&&activeLightboxState){event.preventDefault();showAlbumSlide(activeLightboxState,activeLightboxState.index-1,false);}
+        else if(event.key==='ArrowRight'&&activeLightboxState){event.preventDefault();showAlbumSlide(activeLightboxState,activeLightboxState.index+1,false);}
       });
       function renderSponsors(content) {
         const grid = document.getElementById('homeSponsorsGrid');
@@ -1107,6 +1192,10 @@ button, .btn, .nav-admin, .manager-close, .manager-secondary, .manager-primary, 
       const nav=document.getElementById('site-nav');
       const menuButton=document.querySelector('.menu-btn');
       const photoForm=document.getElementById('homePhotoForm');
+      const albumForm=document.getElementById('homeAlbumForm');
+      const albumStatus=document.getElementById('homeAlbumStatus');
+      const albumList=document.getElementById('homeAlbumList');
+      const albumSelect=document.getElementById('homePhotoAlbum');
       const postForm=document.getElementById('homePostForm');
       const sponsorForm=document.getElementById('homeSponsorForm');
       const photoStatus=document.getElementById('homePhotoStatus');
@@ -1123,7 +1212,7 @@ button, .btn, .nav-admin, .manager-close, .manager-secondary, .manager-primary, 
       const mediaList=document.getElementById('homeMediaList');
       const postList=document.getElementById('homePostList');
       let authenticated=false;
-      let content={heroImages:[],galleryImages:[],posts:[],sponsors:[]};
+      let content={heroImages:[],galleryImages:[],galleryAlbums:[],posts:[],sponsors:[]};
       const clone=value=>JSON.parse(JSON.stringify(value));
       const mediaUrl=key=>'/media/'+encodeURIComponent(key);
       const setMessage=(el,message,type='')=>{el.textContent=message;el.className='manager-message'+(type?' '+type:'');};
@@ -1137,7 +1226,8 @@ button, .btn, .nav-admin, .manager-close, .manager-secondary, .manager-primary, 
         const response=await fetch('/api/home-content',{cache:'no-store',credentials:'same-origin'});
         const payload=await response.json().catch(()=>({}));
         if(!response.ok)throw new Error(payload.error||'Could not load homepage content.');
-        content=payload.content||{heroImages:[],galleryImages:[],posts:[],sponsors:[]};
+        content=payload.content||{heroImages:[],galleryImages:[],galleryAlbums:[],posts:[],sponsors:[]};
+        if(!Array.isArray(content.galleryAlbums))content.galleryAlbums=[];
         if(window.PBBHomepage)window.PBBHomepage.setContent(content);
         renderManagerLists();
       }
@@ -1146,6 +1236,7 @@ button, .btn, .nav-admin, .manager-close, .manager-secondary, .manager-primary, 
         const payload=await response.json().catch(()=>({}));
         if(!response.ok)throw new Error(payload.error||'Could not publish homepage changes.');
         content=payload.content||next;
+        if(!Array.isArray(content.galleryAlbums))content.galleryAlbums=[];
         if(window.PBBHomepage)window.PBBHomepage.setContent(content);
         renderManagerLists();
       }
@@ -1191,9 +1282,28 @@ button, .btn, .nav-admin, .manager-close, .manager-secondary, .manager-primary, 
         const mediaMap=new Map();
         const addMedia=(key,photo,usage)=>{if(!key)return;const current=mediaMap.get(key)||{...photo,key,usages:[]};if(!current.usages.includes(usage))current.usages.push(usage);mediaMap.set(key,current);};
         (content.heroImages||[]).forEach(photo=>addMedia(photo.key,photo,'Homepage photo carousel'));
-        (content.galleryImages||[]).forEach(photo=>addMedia(photo.key,photo,'PBB Community photo carousel'));
+        const albumNames=new Map((content.galleryAlbums||[]).map(album=>[album.id,album.title]));
+        (content.galleryImages||[]).forEach(photo=>addMedia(photo.key,photo,'PBB Community · '+(albumNames.get(photo.albumId)||'Community Moments')));
         (content.posts||[]).forEach(post=>{if(post.imageKey)addMedia(post.imageKey,{title:post.title,caption:'Announcement photo',alt:post.title},'Announcement only (not carousel)');});
         (content.sponsors||[]).forEach(sponsor=>{if(sponsor.imageKey)addMedia(sponsor.imageKey,{title:sponsor.name,caption:'Sponsor advert artwork',alt:sponsor.name+' advert artwork'},'Sponsor artwork: homepage static card + Match Center ad carousel');});
+        // Render the organizer's event album list and upload destination selector.
+        const albums=(content.galleryAlbums||[]).slice().sort((a,b)=>String(b.eventDate||b.createdAt||'').localeCompare(String(a.eventDate||a.createdAt||'')));
+        document.getElementById('homeAlbumCount').textContent=albums.length+' albums';
+        albumSelect.replaceChildren();
+        const chooseAlbum=el('option','Choose an event album');chooseAlbum.value='';albumSelect.append(chooseAlbum);
+        albums.forEach(album=>{const option=el('option',album.title);option.value=album.id;albumSelect.append(option);});
+        albumList.replaceChildren();
+        if(!albums.length)albumList.append(el('div','Create an event album before uploading community photos.','post-empty'));
+        albums.forEach(album=>{
+          const item=el('div',undefined,'album-manager-item');
+          const count=(content.galleryImages||[]).filter(photo=>photo.albumId===album.id).length;
+          const copy=el('div');copy.append(el('strong',album.title),el('span',(album.eventDate||'No event date')+' · '+count+' '+(count===1?'photo':'photos')));
+          if(album.description)copy.append(el('span',album.description));
+          const actions=el('div',undefined,'album-manager-actions');
+          const edit=el('button','Edit');edit.type='button';edit.addEventListener('click',()=>editAlbum(album.id));
+          const remove=el('button','Delete album');remove.type='button';remove.className='delete';remove.addEventListener('click',()=>removeAlbum(album.id));
+          actions.append(edit,remove);item.append(copy,actions);albumList.append(item);
+        });
         mediaList.replaceChildren();
         document.getElementById('homeMediaCount').textContent=mediaMap.size+' images';
         if(!mediaMap.size)mediaList.append(el('div','No uploaded photos yet.','post-empty'));
@@ -1243,6 +1353,33 @@ button, .btn, .nav-admin, .manager-close, .manager-secondary, .manager-primary, 
         sponsorImageInput.value='';showSponsorImagePreview(sponsor);
         document.getElementById('homeSponsorSubmit').textContent='Save sponsor / advertisement';document.getElementById('homeSponsorCancel').hidden=false;setMessage(sponsorStatus,'Editing '+sponsor.name+'. The homepage listing stays static; the Match Center ad rotates.');
         document.getElementById('homeSponsorName').focus();
+      }
+      function resetAlbumForm(){
+        albumForm.reset();document.getElementById('homeAlbumId').value='';
+        document.getElementById('homeAlbumSubmit').textContent='Create event album';
+        document.getElementById('homeAlbumCancel').hidden=true;
+      }
+      function editAlbum(id){
+        const album=(content.galleryAlbums||[]).find(item=>item.id===id);if(!album)return;
+        document.getElementById('homeAlbumId').value=album.id;
+        document.getElementById('homeAlbumTitle').value=album.title||'';
+        document.getElementById('homeAlbumDate').value=album.eventDate||'';
+        document.getElementById('homeAlbumDescription').value=album.description||'';
+        document.getElementById('homeAlbumSubmit').textContent='Save album changes';
+        document.getElementById('homeAlbumCancel').hidden=false;
+        setMessage(albumStatus,'Editing '+album.title+'. Photos stay in this album.');
+        document.getElementById('homeAlbumTitle').focus();
+      }
+      async function removeAlbum(id){
+        const album=(content.galleryAlbums||[]).find(item=>item.id===id);if(!album)return;
+        const count=(content.galleryImages||[]).filter(photo=>photo.albumId===id).length;
+        if(!confirm('Delete the album "'+album.title+'"? Its '+count+' photos will be kept in Community Moments.'))return;
+        try{
+          const next=clone(content);next.galleryAlbums=(next.galleryAlbums||[]).filter(item=>item.id!==id);
+          next.galleryImages=(next.galleryImages||[]).map(photo=>photo.albumId===id?{...photo,albumId:null}:photo);
+          await saveContent(next);if(document.getElementById('homeAlbumId').value===id)resetAlbumForm();
+          setMessage(albumStatus,'Album deleted. Its photos were kept in Community Moments.','ok');
+        }catch(error){setMessage(albumStatus,error.message,'error');}
       }
       function hasMediaReference(data,key){
         return [...(data.heroImages||[]),...(data.galleryImages||[])].some(item=>item.key===key)||
@@ -1294,19 +1431,55 @@ button, .btn, .nav-admin, .manager-close, .manager-secondary, .manager-primary, 
         catch(error){loginStatus.textContent=error.message||'Could not sign in. Please try again.';loginStatus.className='admin-login-status error';passwordInput.focus();}
         finally{submitButton.disabled=false;submitButton.textContent='Sign in to Organizer';}
       });
+      albumForm.addEventListener('submit',async event=>{
+        event.preventDefault();if(!authenticated)return;
+        const title=document.getElementById('homeAlbumTitle').value.trim();if(!title)return;
+        const submit=document.getElementById('homeAlbumSubmit');submit.disabled=true;
+        try{
+          const id=document.getElementById('homeAlbumId').value;const existing=(content.galleryAlbums||[]).find(album=>album.id===id);
+          const next=clone(content);next.galleryAlbums=next.galleryAlbums||[];
+          const album={id:id||crypto.randomUUID(),title,eventDate:document.getElementById('homeAlbumDate').value||'',description:document.getElementById('homeAlbumDescription').value.trim(),createdAt:existing?.createdAt||new Date().toISOString()};
+          if(existing){const index=next.galleryAlbums.findIndex(item=>item.id===id);next.galleryAlbums[index]=album;}
+          else{if(next.galleryAlbums.length>=50)throw new Error('You can create up to 50 event albums.');next.galleryAlbums.unshift(album);}
+          await saveContent(next);resetAlbumForm();setMessage(albumStatus,existing?'Album details updated.':'Event album created. You can now upload photos into it.','ok');
+        }catch(error){setMessage(albumStatus,error.message,'error');}
+        finally{submit.disabled=false;submit.textContent=document.getElementById('homeAlbumId').value?'Save album changes':'Create event album';}
+      });
+      document.getElementById('homeAlbumCancel').addEventListener('click',resetAlbumForm);
       photoForm.addEventListener('submit',async event=>{
         event.preventDefault();if(!authenticated)return;
-        const file=document.getElementById('homePhotoFile').files[0];if(!file)return;
-        const submit=photoForm.querySelector('button[type="submit"]');submit.disabled=true;submit.textContent='Uploading…';setMessage(photoStatus,'Optimizing and saving image to the existing club database…');
-        let uploadedKey=null;
+        const files=[...document.getElementById('homePhotoFile').files];if(!files.length)return;
+        const placement=document.getElementById('homePhotoPlacement').value;
+        const albumId=albumSelect.value;
+        if((placement==='gallery'||placement==='both')&&!albumId){setMessage(photoStatus,'Choose an event album for the PBB Community photos.','error');return;}
+        if(files.length>50){setMessage(photoStatus,'Upload up to 50 photos per batch.','error');return;}
+        if((placement==='hero'||placement==='both')&&(content.heroImages||[]).length+files.length>12){setMessage(photoStatus,'The homepage photo carousel can contain up to 12 photos. Choose fewer photos or upload to an event album only.','error');return;}
+        if((placement==='gallery'||placement==='both')&&(content.galleryImages||[]).length+files.length>300){setMessage(photoStatus,'The PBB Community gallery can contain up to 300 photos.','error');return;}
+        const submit=document.getElementById('homePhotoSubmit');submit.disabled=true;
+        const uploadedKeys=[];const batchPhotos=[];
+        const sharedTitle=document.getElementById('homePhotoTitle').value.trim();
+        const sharedCaption=document.getElementById('homePhotoCaption').value.trim();
+        const sharedAlt=document.getElementById('homePhotoAlt').value.trim();
+        const album=(content.galleryAlbums||[]).find(item=>item.id===albumId);
+        const displayName=file=>String(file.name||'PBB community photo').replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim().slice(0,80)||'PBB community photo';
         try{
-          const uploaded=await uploadImage(file);uploadedKey=uploaded.key;
-          const title=document.getElementById('homePhotoTitle').value.trim();const caption=document.getElementById('homePhotoCaption').value.trim();const alt=document.getElementById('homePhotoAlt').value.trim();
-          const photo={id:crypto.randomUUID(),key:uploaded.key,title,caption,alt};const next=clone(content);const placement=document.getElementById('homePhotoPlacement').value;
-          if(placement==='hero'||placement==='both')next.heroImages.push(photo);if(placement==='gallery'||placement==='both')next.galleryImages.push(photo);
-          await saveContent(next);photoForm.reset();setMessage(photoStatus,'Photo published to the homepage for all visitors.','ok');
-        }catch(error){if(uploadedKey)await deleteImage(uploadedKey).catch(()=>{});setMessage(photoStatus,error.message,'error');}
-        finally{submit.disabled=false;submit.textContent='Upload & publish photo';}
+          for(let index=0;index<files.length;index++){
+            const file=files[index];setMessage(photoStatus,'Optimizing and uploading photo '+(index+1)+' of '+files.length+': '+file.name);
+            const uploaded=await uploadImage(file);uploadedKeys.push(uploaded.key);
+            const title=files.length===1&&sharedTitle?sharedTitle:displayName(file);
+            const photo={id:crypto.randomUUID(),key:uploaded.key,title,caption:sharedCaption,alt:files.length===1&&sharedAlt?sharedAlt:(sharedAlt||title)};
+            batchPhotos.push(photo);
+          }
+          const next=clone(content);next.heroImages=next.heroImages||[];next.galleryImages=next.galleryImages||[];next.galleryAlbums=next.galleryAlbums||[];
+          if(placement==='hero'||placement==='both')next.heroImages.push(...batchPhotos);
+          if(placement==='gallery'||placement==='both')next.galleryImages.push(...batchPhotos.map(photo=>({...photo,albumId})));
+          await saveContent(next);photoForm.reset();
+          const destination=(placement==='hero'?'homepage carousel':placement==='both'?'homepage carousel and '+album.title:album.title);
+          setMessage(photoStatus,'Successfully published '+batchPhotos.length+' '+(batchPhotos.length===1?'photo':'photos')+' to '+destination+'.','ok');
+        }catch(error){
+          await Promise.all(uploadedKeys.map(key=>deleteImage(key).catch(()=>{})));
+          setMessage(photoStatus,error.message,'error');
+        }finally{submit.disabled=false;submit.textContent='Upload & publish photos';}
       });
       postForm.addEventListener('submit',async event=>{
         event.preventDefault();if(!authenticated)return;
