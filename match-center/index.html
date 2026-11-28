@@ -561,6 +561,21 @@ button.primary{background:#198754;color:#fff}button.primary:hover{background:#14
 .court-warning-detail{padding:10px 11px;margin:12px 0 15px;border-radius:9px;background:#f5f6f8;color:#475569;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 .court-warning-dialog button{width:100%;min-height:42px}
 
+
+/* Public player session recap / shareable Flex card. */
+.flex-tab{border:1px solid #e5c968!important;background:#fffaf0!important;color:#795018!important}.flex-tab.active{background:#741536!important;border-color:#741536!important;color:#fff!important}
+.flex-intro-card{position:relative;overflow:hidden;margin-bottom:13px;padding:clamp(20px,3vw,32px);border-radius:17px;background:linear-gradient(118deg,#101d36 0%,#273b5b 58%,#741536 100%);color:#fff;box-shadow:0 10px 28px rgba(16,29,54,.12)}
+.flex-intro-card:after{content:'PBB';position:absolute;right:2%;bottom:-32px;color:#ffffff0c;font-size:clamp(110px,20vw,230px);font-weight:1000;letter-spacing:-.09em;line-height:1;pointer-events:none}.flex-kicker{color:#f1ca4e;font-size:10px;font-weight:950;letter-spacing:.16em}.flex-intro-card h2{position:relative;z-index:1;margin:7px 0 6px;color:#fff;font-size:clamp(25px,4vw,37px);letter-spacing:-.04em}.flex-intro-card p{position:relative;z-index:1;max-width:650px;margin:0;color:#e0e7f0;font-size:13px;line-height:1.6}
+.flex-session-pill{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;margin-top:17px;padding:7px 11px;border:1px solid #ffffff35;border-radius:99px;background:#ffffff12;color:#fff;font-size:10px}.flex-session-pill b{color:#f1ca4e;font-weight:900}.flex-live-dot{width:7px;height:7px;border-radius:50%;background:#65d69a;box-shadow:0 0 0 3px #65d69a25}
+.flex-lookup-card{padding:clamp(14px,2.3vw,22px)}.flex-lookup-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.flex-lookup-heading h3{margin:0}.flex-lookup-heading p{margin:4px 0 0}.flex-search-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#f8edf1;color:#741536;font-size:27px;font-weight:800}
+.flex-search-results{display:grid;gap:6px;margin-top:9px}.flex-search-result{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:9px 12px;border:1px solid #e1e5eb;border-radius:10px;background:#fff;text-align:left}.flex-search-result:hover,.flex-search-result:focus-visible{border-color:#b97890;background:#fff9fb;outline:none}.flex-search-result strong{display:block;color:#14243a;font-size:13px}.flex-search-result small{display:block;margin-top:2px;color:#64748b;font-size:10px}.flex-search-result .flex-result-record{flex:0 0 auto;color:#741536;font-size:10px;font-weight:900;text-align:right}
+.flex-player-card-wrap{margin-top:15px}.flex-empty-state{display:grid;justify-items:center;gap:7px;padding:34px 15px;border:1px dashed #ccd3dd;border-radius:13px;background:#fafbfd;text-align:center;color:#64748b}.flex-empty-state b{color:#14243a;font-size:14px}.flex-empty-icon{font-size:30px}.flex-empty-state span{font-size:11px}
+.flex-summary-card{position:relative;overflow:hidden;border-radius:17px;background:#101d36;color:#fff;box-shadow:0 16px 34px rgba(16,29,54,.18)}.flex-summary-top{position:relative;overflow:hidden;padding:clamp(17px,3vw,26px);background:linear-gradient(115deg,#101d36 0%,#253b5e 62%,#741536 100%)}.flex-summary-top:after{content:'PBB';position:absolute;right:10px;bottom:-22px;color:#ffffff0c;font-size:120px;font-weight:1000;letter-spacing:-.1em;line-height:1;pointer-events:none}.flex-summary-brand{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px;align-items:center;color:#f3cd58;font-size:9px;font-weight:950;letter-spacing:.15em}.flex-summary-tag{padding:5px 8px;border:1px solid #f1ca4e70;border-radius:99px;color:#f1ca4e;letter-spacing:.08em}
+.flex-summary-top h2{position:relative;z-index:1;margin:18px 0 5px;color:#fff;font-size:clamp(24px,4vw,34px);line-height:1.12;letter-spacing:-.04em;overflow-wrap:anywhere}.flex-summary-subtitle{position:relative;z-index:1;color:#d6dfeb;font-size:11px}.flex-summary-content{padding:clamp(13px,2.5vw,22px);background:#fff;color:#14243a}.flex-metrics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.flex-metric{min-width:0;padding:12px 10px;border:1px solid #e7e9ee;border-radius:11px;background:#fafbfc}.flex-metric span{display:block;color:#64748b;font-size:9px;font-weight:850;letter-spacing:.07em;text-transform:uppercase}.flex-metric b{display:block;margin-top:5px;color:#14243a;font-size:clamp(19px,3vw,27px);font-weight:950;line-height:1.05;font-variant-numeric:tabular-nums}.flex-metric.highlight{border-color:#ead7a2;background:#fffaf0}.flex-metric.highlight b{color:#741536}
+.flex-summary-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:11px}.flex-meta-box{padding:11px 12px;border-radius:10px;background:#f4f6f9}.flex-meta-box span{display:block;color:#64748b;font-size:9px;font-weight:850;letter-spacing:.06em;text-transform:uppercase}.flex-meta-box b{display:block;margin-top:4px;color:#14243a;font-size:12px;overflow-wrap:anywhere}.flex-game-history{margin-top:16px}.flex-game-history h3{margin:0 0 8px;color:#14243a;font-size:13px}.flex-game-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid #e9edf2}.flex-game-opponent{min-width:0;color:#26364d;font-size:11px;line-height:1.4;overflow-wrap:anywhere}.flex-game-opponent small{display:block;margin-top:2px;color:#788494;font-size:9px}.flex-game-score{white-space:nowrap;text-align:right;font-size:13px;font-weight:950;font-variant-numeric:tabular-nums}.flex-game-score.win{color:#167347}.flex-game-score.loss{color:#a43a48}.flex-card-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:13px;padding-top:11px;border-top:1px solid #e6eaf0;color:#7b8493;font-size:9px;font-weight:850;letter-spacing:.05em}
+.flex-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.flex-actions button{flex:1 1 160px;min-height:43px}.flex-actions .flex-download{background:#741536;color:#fff}.flex-actions .flex-share{background:#e8efff;color:#244caa}.flex-actions .flex-copy{background:#f2f4f7;color:#26364d}.flex-privacy-note{margin:10px 3px 0;color:#778294;font-size:10px;line-height:1.5}
+@media(max-width:700px){.flex-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-summary-meta{grid-template-columns:1fr 1fr}.flex-intro-card{border-radius:13px}.flex-summary-top h2{font-size:25px}}@media(max-width:390px){.flex-summary-meta{grid-template-columns:1fr}.flex-search-result .flex-result-record{font-size:9px}}
+
 </style>
 </head>
 <body class="db-loading">
@@ -572,6 +587,7 @@ button.primary{background:#198754;color:#fff}button.primary:hover{background:#14
 <div id="databaseStatus" class="database-status" role="status" aria-live="polite">Connecting to the shared club database…</div>
 <div class="tabs">
 <button class="tab active" data-tab="public" onclick="showTab('public')">Match board</button>
+<button class="tab flex-tab" data-tab="flex" onclick="showTab('flex')">Flex your games ✨</button>
 <button class="tab" id="deploymentTab" data-tab="deployment" onclick="showTab('deployment')" hidden>Court deployment</button>
 <button class="tab" id="tournamentTab" data-tab="tournament" onclick="showTab('tournament')" hidden>Interclub tournament</button>
 <button class="tab" data-tab="find-player" onclick="showTab('find-player')">Find a player</button>
@@ -617,6 +633,11 @@ button.primary{background:#198754;color:#fff}button.primary:hover{background:#14
 <div class="card"><h2>Player leaderboards</h2><label for="bracketFilter">Leaderboard view</label><select id="bracketFilter" onchange="renderLeaderboard()"></select><div id="leaderboardTable"></div><p class="small">Normal-match leaderboard only; Tournament Mode results are separate. Overall ranking combines all skill brackets: most wins → fewest losses → highest total points scored → fewest points conceded. Players still tied after all four criteria share the same rank. Games count completed matches only; win rate is not used.</p></div>
 </section>
 
+<section id="flex" class="panel">
+ <div class="flex-intro-card"><div class="flex-kicker">PBB PLAYER SPOTLIGHT</div><h2>Flex your games.</h2><p>Look up your name, check your session stats, and share your PBB game card. Your numbers are based on completed regular-session matches.</p><div class="flex-session-pill"><span class="flex-live-dot"></span><span>Current session</span><b id="flexSessionName">Club Open Play</b></div></div>
+ <div class="card flex-lookup-card"><div class="flex-lookup-heading"><div><h3>Find your player card</h3><p class="small muted">Start typing your registered name and select yourself from the results.</p></div><span class="flex-search-icon" aria-hidden="true">⌕</span></div><label for="flexPlayerSearch">Player name</label><input id="flexPlayerSearch" type="search" placeholder="e.g. Alex Santos" autocomplete="off" enterkeyhint="search" aria-label="Search registered player name"><div id="flexSearchResults" class="flex-search-results" aria-live="polite"><div class="empty">Search your name to find your session stats.</div></div><div id="flexPlayerCard" class="flex-player-card-wrap"><div class="flex-empty-state"><div class="flex-empty-icon">🏓</div><b>Your games. Your bragging rights.</b><span>Choose your name to build your PBB session card.</span></div></div></div>
+ <p class="flex-privacy-note">Your match results are part of the public club scoreboard. Only completed regular-session games are included here. Interclub Tournament results are tracked separately.</p>
+</section>
 <section id="admin" class="panel">
 <div class="grid">
 <div class="card span4"><h2>Session controls</h2>
@@ -685,6 +706,7 @@ let deploymentDraftOrder=[];
 const twentyMinuteWarningQueue=[];
 const twentyMinuteWarningPending=new Set();
 let currentTwentyMinuteWarning=null;
+let flexSelectedPlayerId="";
 
 function normalizeState(candidate){
  if(!candidate||typeof candidate!=="object"||!Array.isArray(candidate.players)||!Array.isArray(candidate.matches))return freshState();
@@ -889,6 +911,80 @@ function idle(p){return p.lastStart?Math.max(0,Math.floor((Date.now()-p.lastStar
 function compareLeaderboardPerformance(x,y){return y.wins-x.wins||x.losses-y.losses||y.pointsFor-x.pointsFor||x.pointsAgainst-y.pointsAgainst}
 function ranking(list){return list.sort((a,b)=>compareLeaderboardPerformance(stats(a,false),stats(b,false))||a.name.localeCompare(b.name))}
 function leaderboardRank(list,person){const current=stats(person,false);return 1+list.filter(other=>compareLeaderboardPerformance(stats(other,false),current)<0).length}
+function flexMatchesForPlayer(person){
+ if(!person)return [];
+ const id=String(person.id);
+ return (state.matches||[]).filter(match=>match&&match.status==="done"&&match.tournament!==true&&[...(match.teamA||[]),...(match.teamB||[])].some(memberId=>String(memberId)===id))
+  .slice().sort((a,b)=>Number(a.finishedAt||a.createdAt||0)-Number(b.finishedAt||b.createdAt||0));
+}
+function flexSummaryForPlayer(person){
+ const matches=flexMatchesForPlayer(person),partnerCounts=new Map();let wins=0,losses=0,pointsFor=0,pointsAgainst=0;
+ const games=matches.map(match=>{
+  const teamA=(match.teamA||[]).map(String),teamB=(match.teamB||[]).map(String),onA=teamA.includes(String(person.id));
+  const ownIds=onA?teamA:teamB,opponentIds=onA?teamB:teamA;
+  const own=Number(onA?match.scoreA:match.scoreB),against=Number(onA?match.scoreB:match.scoreA),won=own>against;
+  pointsFor+=Number.isFinite(own)?own:0;pointsAgainst+=Number.isFinite(against)?against:0;
+  if(won)wins++;else if(own<against)losses++;
+  const partner=ownIds.filter(id=>id!==String(person.id)).map(id=>player(id)?.name||"Former player").join(" + ")||"Partner not recorded";
+  partnerCounts.set(partner,(partnerCounts.get(partner)||0)+1);
+  const opponents=opponentIds.map(id=>player(id)?.name||"Former player").join(" + ");
+  const timestamp=Number(match.finishedAt||match.createdAt||match.startedAt||0);
+  const date=timestamp>0?new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Qatar"}).format(new Date(timestamp)):"Session game";
+  return {id:String(match.id),partner,opponents,own,against,won,date,bracket:match.bracket||""};
+ });
+ const partners=[...partnerCounts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+ const total=games.length;
+ return {player:person,session:String(state.session||"PBB Club Session"),games,wins,losses,pointsFor,pointsAgainst,pointDiff:pointsFor-pointsAgainst,winRate:total?Math.round(wins/total*100):0,bestPartner:partners[0]?.[0]||"—",bestPartnerGames:partners[0]?.[1]||0,partnersPlayed:partnerCounts.size};
+}
+function renderFlexSearch(){
+ const input=document.getElementById("flexPlayerSearch"),results=document.getElementById("flexSearchResults");if(!input||!results)return;
+ const query=input.value.trim().toLocaleLowerCase();
+ if(!query){results.innerHTML='<div class="small muted">Search by your registered name to find your session record.</div>';return;}
+ const found=(state.players||[]).filter(person=>String(person.name||"").toLocaleLowerCase().includes(query)).sort((a,b)=>String(a.name||"").localeCompare(String(b.name||""))).slice(0,10);
+ results.innerHTML=found.length?found.map(person=>{const summary=flexSummaryForPlayer(person);return `<button type="button" class="flex-search-result" data-flex-player-id="${esc(person.id)}"><span><strong>${esc(person.name)}</strong><small>${esc(bracketLabel(person.bracket))}</small></span><span class="flex-result-record">${summary.games} games<br>${summary.wins}W · ${summary.losses}L</span></button>`}).join(""):'<div class="empty">No player found. Check the spelling or ask an organizer to confirm your registration.</div>';
+}
+function flexCardMarkup(summary){
+ const recent=summary.games.slice().reverse().slice(0,5);
+ const history=recent.length?recent.map(game=>`<div class="flex-game-row"><div class="flex-game-opponent"><b>${esc(game.partner)}</b> · with partner<br>vs ${esc(game.opponents)}<small>${esc(game.date)}${game.bracket?" · "+esc(bracketLabel(game.bracket)):""}</small></div><div class="flex-game-score ${game.won?"win":"loss"}">${game.won?"W":"L"} · ${game.own}–${game.against}</div></div>`).join(""):'<div class="small muted">No completed games in this session yet.</div>';
+ return `<article class="flex-summary-card" id="flexSummaryCard"><div class="flex-summary-top"><div class="flex-summary-brand"><span>PICKLEBALL BUDDIES QATAR</span><span class="flex-summary-tag">SESSION FLEX</span></div><h2>${esc(summary.player.name)}</h2><div class="flex-summary-subtitle">${esc(summary.session)} · ${esc(bracketLabel(summary.player.bracket))}</div></div><div class="flex-summary-content"><div class="flex-metrics-grid"><div class="flex-metric highlight"><span>Games played</span><b>${summary.games.length}</b></div><div class="flex-metric"><span>Wins</span><b>${summary.wins}</b></div><div class="flex-metric"><span>Losses</span><b>${summary.losses}</b></div><div class="flex-metric highlight"><span>Win rate</span><b>${summary.winRate}%</b></div></div><div class="flex-summary-meta"><div class="flex-meta-box"><span>Points for / against</span><b>${summary.pointsFor} – ${summary.pointsAgainst}</b></div><div class="flex-meta-box"><span>Point difference</span><b>${summary.pointDiff>0?"+":""}${summary.pointDiff}</b></div><div class="flex-meta-box"><span>Top doubles partner</span><b>${esc(summary.bestPartner)}</b></div><div class="flex-meta-box"><span>Games together</span><b>${summary.bestPartnerGames} · ${summary.partnersPlayed} partner${summary.partnersPlayed===1?"":"s"}</b></div></div><div class="flex-game-history"><h3>Recent games</h3>${history}</div><div class="flex-card-footer"><span>PLAY TOGETHER. GET BETTER. BUILD FRIENDSHIPS.</span><span>PBB · QATAR</span></div></div></article><div class="flex-actions"><button type="button" class="flex-download" onclick="downloadFlexCard()">↓ Download flex card</button><button type="button" class="flex-share" onclick="shareFlexCard()">↗ Share your flex</button><button type="button" class="flex-copy" onclick="copyFlexLink()">Copy link</button></div>`;
+}
+function renderFlex(){
+ const session=document.getElementById("flexSessionName"),wrap=document.getElementById("flexPlayerCard");
+ if(session)session.textContent=state.session||"PBB Club Session";
+ if(!wrap)return;
+ const person=player(flexSelectedPlayerId);
+ if(!person){flexSelectedPlayerId="";wrap.innerHTML='<div class="flex-empty-state"><div class="flex-empty-icon">🏓</div><b>Your games. Your bragging rights.</b><span>Choose your name to build your PBB session card.</span></div>';return;}
+ wrap.innerHTML=flexCardMarkup(flexSummaryForPlayer(person));
+}
+function selectFlexPlayer(id,updateUrl=true){
+ const person=player(id);if(!person)return;
+ flexSelectedPlayerId=String(person.id);
+ const search=document.getElementById("flexPlayerSearch");if(search)search.value=person.name;
+ renderFlexSearch();renderFlex();
+ if(updateUrl){const params=new URLSearchParams(window.location.search);params.set("view","flex");params.set("player",String(person.id));window.history.replaceState({},"",window.location.pathname+"?"+params.toString()+window.location.hash);}
+}
+function flexShareUrl(){const person=player(flexSelectedPlayerId);const url=new URL(window.location.href);url.search="";url.searchParams.set("view","flex");if(person)url.searchParams.set("player",String(person.id));return url.toString();}
+function roundedRectPath(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function flexCanvasText(ctx,text,x,y,maxWidth,lineHeight,maxLines=2){const words=String(text||"").split(/\s+/);let line="",lines=[];for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);if(lines.length>maxLines){lines=lines.slice(0,maxLines);let last=lines[maxLines-1];while(last.length>1&&ctx.measureText(last+"…").width>maxWidth)last=last.slice(0,-1);lines[maxLines-1]=last.trimEnd()+"…";}lines.forEach((value,index)=>ctx.fillText(value,x,y+index*lineHeight,maxWidth));return lines.length;}
+function makeFlexCardBlob(summary){
+ const canvas=document.createElement("canvas");canvas.width=1200;canvas.height=1500;const ctx=canvas.getContext("2d");
+ const bg=ctx.createLinearGradient(0,0,1200,720);bg.addColorStop(0,"#101d36");bg.addColorStop(.62,"#263d60");bg.addColorStop(1,"#741536");ctx.fillStyle=bg;ctx.fillRect(0,0,1200,1500);
+ ctx.fillStyle="#f1ca4e";ctx.font="900 25px Arial";ctx.fillText("PICKLEBALL BUDDIES QATAR",76,90);ctx.font="800 20px Arial";ctx.textAlign="right";ctx.fillText("SESSION FLEX",1120,90);ctx.textAlign="left";
+ ctx.fillStyle="#fff";ctx.font="900 68px Arial";flexCanvasText(ctx,summary.player.name,76,205,1030,78,1);ctx.fillStyle="#d6dfeb";ctx.font="32px Arial";flexCanvasText(ctx,summary.session+" · "+bracketLabel(summary.player.bracket),76,265,1030,42,1);
+ ctx.fillStyle="#ffffff";roundedRectPath(ctx,55,335,1090,680,28);ctx.fill();
+ const metrics=[["GAMES PLAYED",summary.games.length],["WINS",summary.wins],["LOSSES",summary.losses],["WIN RATE",summary.winRate+"%"],["POINTS FOR",summary.pointsFor],["POINTS AGAINST",summary.pointsAgainst]];
+ metrics.forEach((metric,index)=>{const col=index%3,row=Math.floor(index/3),x=88+col*365,y=380+row*205;ctx.fillStyle=index===0||index===3?"#fff8e5":"#f4f6f9";roundedRectPath(ctx,x,y,325,160,18);ctx.fill();ctx.fillStyle="#64748b";ctx.font="800 20px Arial";ctx.fillText(metric[0],x+24,y+43);ctx.fillStyle=index===0||index===3?"#741536":"#14243a";ctx.font="900 63px Arial";ctx.fillText(String(metric[1]),x+24,y+116);});
+ ctx.fillStyle="#14243a";ctx.font="800 24px Arial";ctx.fillText("TOP DOUBLES PARTNER",88,850);ctx.font="700 34px Arial";flexCanvasText(ctx,summary.bestPartner,88,900,980,42,1);ctx.fillStyle="#64748b";ctx.font="22px Arial";ctx.fillText(summary.bestPartnerGames+" game(s) together · "+summary.partnersPlayed+" different partner(s)",88,944);
+ ctx.fillStyle="#14243a";ctx.font="800 24px Arial";ctx.fillText("RECENT GAMES",88,1085);let y=1135;
+ summary.games.slice().reverse().slice(0,4).forEach(game=>{ctx.fillStyle="#f4f6f9";roundedRectPath(ctx,78,y,1044,68,12);ctx.fill();ctx.fillStyle="#26364d";ctx.font="600 20px Arial";flexCanvasText(ctx,game.partner+" vs "+game.opponents,101,y+29,760,24,1);ctx.fillStyle=game.won?"#167347":"#a43a48";ctx.font="900 21px Arial";ctx.textAlign="right";ctx.fillText((game.won?"W":"L")+"  "+game.own+"–"+game.against,1095,y+43);ctx.textAlign="left";y+=78;});
+ ctx.fillStyle="#f1ca4e";ctx.font="900 22px Arial";ctx.fillText("PLAY TOGETHER. GET BETTER. BUILD FRIENDSHIPS.",76,1450);
+ return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("The flex card image could not be generated.")),"image/png"));
+}
+function flexFilename(person){return "PBB-Flex-"+String(person?.name||"Player").normalize("NFKD").replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-|-$/g,"") + ".png";}
+async function downloadFlexCard(){const person=player(flexSelectedPlayerId);if(!person)return;try{const blob=await makeFlexCardBlob(flexSummaryForPlayer(person)),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download=flexFilename(person);document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}catch(error){alert(error.message||"Could not create the flex card.");}}
+async function shareFlexCard(){const person=player(flexSelectedPlayerId);if(!person)return;const summary=flexSummaryForPlayer(person),text=person.name+"'s PBB session flex: "+summary.games.length+" games, "+summary.wins+" wins, "+summary.losses+" losses ("+summary.winRate+"% win rate).";try{const blob=await makeFlexCardBlob(summary),file=new File([blob],flexFilename(person),{type:"image/png"});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:person.name+" · PBB Session Flex",text});return;}if(navigator.share){await navigator.share({title:person.name+" · PBB Session Flex",text,url:flexShareUrl()});return;}await downloadFlexCard();try{await navigator.clipboard.writeText(flexShareUrl());alert("Flex card downloaded. Your shareable player link has also been copied.");}catch(_){alert("Flex card downloaded. Use Copy link to share the live player summary.");}}catch(error){if(error?.name!=="AbortError")alert(error.message||"Sharing is unavailable in this browser. Try downloading the card.");}}
+async function copyFlexLink(){try{await navigator.clipboard.writeText(flexShareUrl());alert("Your player card link has been copied.");}catch(_){const field=document.createElement("textarea");field.value=flexShareUrl();document.body.appendChild(field);field.select();const ok=document.execCommand("copy");field.remove();alert(ok?"Your player card link has been copied.":"Copy this link: "+flexShareUrl());}}
+
 function selectedGender(){return document.getElementById("newGender")?.value||"unspecified"}
 function partnerCandidates(excludeId=""){
  const busy=busyIds();
@@ -1752,7 +1848,7 @@ function renderTournament(){
 }
 function openTournamentDeployment(){if(deploymentMode!=="tournament"){if(Object.keys(deploymentDraft).length&&!confirm("Switching queues will clear the unsaved court assignments. Continue?"))return;deploymentDraft={};deploymentDraftOrder=[];deploymentMode="tournament";}void showTab("deployment");}
 function renderAdmin(){document.getElementById("sessionName").value=state.session;document.getElementById("courtCount").value=configuredCourts();document.getElementById("matchGenderMode").value=state.matchGenderMode||"open";document.getElementById("tournamentMode").checked=state.tournamentMode===true;document.getElementById("adminCourts").innerHTML=courtBoard();let active=state.matches.filter(m=>m.status==="playing"),up=state.matches.filter(m=>m.status==="upcoming");document.getElementById("adminMatches").innerHTML="<h3>Playing</h3>"+bracketGroupedMatchMarkup(active,true,"No active matches.")+"<h3 style='margin-top:15px'>Upcoming queue · "+up.length+"/"+queueLimit()+"</h3>"+bracketGroupedMatchMarkup(up,true,"Queue is empty.");document.getElementById("scoreEntry").innerHTML=active.length?active.map(m=>`<div class="small">${esc(bracketLabel(m.bracket))} · ${esc(m.teamA.map(id=>player(id)?.name).join(" + "))} vs ${esc(m.teamB.map(id=>player(id)?.name).join(" + "))}</div>`).join(""):'<div class="empty">Start a match to enter its score here.</div>';renderCourtDeployment();}
-function renderAll(){document.getElementById("newBracket").innerHTML=BRACKETS.map(b=>`<option value="${esc(b)}">${esc(bracketLabel(b))}</option>`).join("");let filter=document.getElementById("bracketFilter"),previousView=filter.value;filter.innerHTML=`<option value="Overall">Overall · all brackets</option>`+BRACKETS.map(b=>`<option value="${esc(b)}">${esc(bracketLabel(b))}</option>`).join("");filter.value=previousView==="Overall"||BRACKETS.includes(previousView)?previousView:"Overall";renderPublic();renderLeaderboard();renderPlayers();renderAdmin();renderTournament();if(!state.tournamentMode&&document.getElementById("tournament")?.classList.contains("active")){document.getElementById("tournament").classList.remove("active");document.getElementById("public").classList.add("active");document.querySelectorAll(".tab").forEach(tab=>tab.classList.toggle("active",tab.dataset.tab==="public"));}}
+function renderAll(){document.getElementById("newBracket").innerHTML=BRACKETS.map(b=>`<option value="${esc(b)}">${esc(bracketLabel(b))}</option>`).join("");let filter=document.getElementById("bracketFilter"),previousView=filter.value;filter.innerHTML=`<option value="Overall">Overall · all brackets</option>`+BRACKETS.map(b=>`<option value="${esc(b)}">${esc(bracketLabel(b))}</option>`).join("");filter.value=previousView==="Overall"||BRACKETS.includes(previousView)?previousView:"Overall";renderPublic();renderLeaderboard();renderPlayers();renderAdmin();renderTournament();renderFlex();if(!state.tournamentMode&&document.getElementById("tournament")?.classList.contains("active")){document.getElementById("tournament").classList.remove("active");document.getElementById("public").classList.add("active");document.querySelectorAll(".tab").forEach(tab=>tab.classList.toggle("active",tab.dataset.tab==="public"));}}
 
 
 function updateClubClock(){
@@ -1766,11 +1862,17 @@ function updateClubClock(){
 
 function makeQR(){let url=document.getElementById("siteUrl").value.trim();if(!/^https?:\/\//i.test(url))return alert("Enter the full hosted website URL, beginning with https://");document.getElementById("publicUrl").textContent=url;document.getElementById("qrBox").innerHTML=`<img alt="QR code for public match page" width="180" height="180" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(url)}"><div class="small">QR code generated for the URL you entered. Internet access is needed to load it.</div>`}
 document.getElementById("sessionName").addEventListener("change",e=>{state.session=e.target.value;save()});
+document.getElementById("flexPlayerSearch")?.addEventListener("input",renderFlexSearch);
+document.getElementById("flexSearchResults")?.addEventListener("click",event=>{const button=event.target.closest("[data-flex-player-id]");if(button)selectFlexPlayer(button.dataset.flexPlayerId);});
+
 async function bootMatchCenter(){
  const params=new URLSearchParams(window.location.search);
  const openOrganizer=params.get("organizer")==="1";
+ const openFlex=params.get("view")==="flex";
+ const flexPlayerId=params.get("player")||"";
  await checkOrganizerSession();
  await initializeDatabase();
+ if(openFlex){await showTab("flex");if(flexPlayerId)selectFlexPlayer(flexPlayerId,false);}
  if(openOrganizer){
   params.delete("organizer");
   const query=params.toString();

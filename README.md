@@ -213,3 +213,10 @@ When Tournament Mode is enabled, visitors can open the Interclub Tournament tab 
 - Homepage images are stored in the self-initializing `homepage_media` table in the existing D1 database and served by `/media/:key`. Photos are automatically compressed in the browser to 1.7 MB or less (D1 permits a maximum 2,000,000-byte BLOB or row); animated GIFs are preserved if they already fit. JPEG, PNG, WebP and GIF are supported; SVG is rejected.
 - Announcement text and image-key metadata are stored under `homepageContent` in the existing D1 state JSON. The Match Center state API preserves this field when older clients submit normalized session state. No D1 schema migration is required.
 - The same existing HttpOnly device session, homepage Organizer password, and `/api/auth` Pages Function are used. Match Center has no separate login or logout flow. No second login system or new secret is introduced.
+
+## Public Flex Your Games cards
+
+- The homepage navigation includes **Flex your games**, which opens `/match-center/?view=flex`.
+- Participants can search their registered player name, select their player card, and view completed regular-session games, wins/losses, win rate, points for/against, partner frequency, and recent results.
+- Each card can be downloaded as a PNG, shared using the device's native share sheet when supported, or opened directly using its shareable `/match-center/?view=flex&player=<player-id>` URL.
+- Flex cards use the existing public D1 state API and current session data. Interclub Tournament fixtures are intentionally excluded because Tournament Mode maintains separate results and standings. A session reset clears the underlying match history and therefore resets the corresponding Flex cards. No D1 schema change or new binding is required.
