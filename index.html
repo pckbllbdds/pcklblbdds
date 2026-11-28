@@ -546,6 +546,48 @@ button, .btn, .nav-admin, .manager-close, .manager-secondary, .manager-primary, 
   .manager-secondary, .manager-close, .manager-delete { padding-inline: 9px; font-size: 11px; }
 }
 
+
+
+/* Flat carousel indicators: compact rectangular marks, never elongated pills or scaled dots. */
+.carousel-dots { gap: 5px !important; }
+.carousel-dot {
+  width: 22px !important; height: 18px !important; flex: 0 0 22px !important;
+  display: grid !important; place-items: center !important;
+  padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  background: transparent !important; transform: none !important;
+}
+.carousel-dot::before {
+  content: "" !important; display: block !important;
+  width: 12px !important; height: 3px !important; flex: none !important;
+  border: 0 !important; border-radius: 0 !important;
+  background: rgba(255,255,255,.58) !important; transform: none !important;
+}
+.carousel-dot.active::before {
+  width: 12px !important; height: 3px !important; border-radius: 0 !important;
+  background: var(--gold) !important; transform: none !important;
+}
+.community-photo-dots { gap: 6px !important; }
+.community-photo-dots button,
+.community-photo-dots button.active,
+.community-album-dots button,
+.community-album-dots button.active {
+  flex: 0 0 12px !important; width: 12px !important; min-width: 12px !important;
+  height: 3px !important; min-height: 3px !important; padding: 0 !important;
+  border: 0 !important; border-radius: 0 !important; transform: none !important;
+}
+.community-photo-dots button { background: #cbd2dc !important; }
+.community-photo-dots button.active { background: var(--burgundy) !important; }
+.community-album-dots { gap: 5px !important; }
+.community-album-dots button { background: #cbd2dc !important; }
+.community-album-dots button.active { background: var(--burgundy) !important; }
+.community-modal-controls span,
+.community-modal-controls span.active {
+  display: block !important; width: 12px !important; height: 3px !important;
+  border-radius: 0 !important; transform: none !important;
+}
+.community-modal-controls span { background: #cbd2dc !important; }
+.community-modal-controls span.active { background: var(--burgundy) !important; }
+
 </style>
 
 <style>
