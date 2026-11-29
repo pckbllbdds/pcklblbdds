@@ -1003,6 +1003,24 @@ function addPlayer(){
  document.getElementById("newName").value="";document.getElementById("newPartner").value="";save();
 }
 function bulkAdd(){let names=document.getElementById("bulkNames").value.split(/\n/).map(x=>x.trim()).filter(Boolean),bracket=document.getElementById("newBracket").value,gender=selectedGender();let count=0;names.forEach(name=>{if(!state.players.some(p=>p.name.toLowerCase()===name.toLowerCase())){state.players.push({id:"p"+state.seq++,name,bracket,gender,partnerId:null,available:true,addedAt:Date.now(),lastStart:0});count++}});document.getElementById("bulkNames").value="";save();alert(count+" players added. Pair them later in the player directory if needed.")}
+function changeBracket(id,value){
+ const p=player(id);if(!p)return;
+ if(!BRACKETS.includes(value)){renderPlayers();return;}
+ if(busyIds().has(id)){
+  alert("Skill bracket cannot be changed while this player is in an active or upcoming match.");
+  renderPlayers();
+  return;
+ }
+ const partner=p.partnerId?player(p.partnerId):null;
+ if(partner&&!skillCompatibleGroup([{bracket:value},{bracket:partner.bracket}])){
+  alert("These skill brackets cannot be paired because Beginner players cannot be grouped with Lower intermediate or higher players.");
+  renderPlayers();
+  return;
+ }
+ if(p.bracket===value)return;
+ p.bracket=value;
+ save();
+}
 function changeGender(id,value){let p=player(id);if(!p)return;if(busyIds().has(id))return alert("Gender cannot be changed while this player is in an active or upcoming match.");if(!["female","male","unspecified"].includes(value))return;p.gender=value;save()}
 function changePartner(id,partnerId){
  let p=player(id);if(!p)return;
@@ -1848,7 +1866,24 @@ function renderTournament(){
 }
 function openTournamentDeployment(){if(deploymentMode!=="tournament"){if(Object.keys(deploymentDraft).length&&!confirm("Switching queues will clear the unsaved court assignments. Continue?"))return;deploymentDraft={};deploymentDraftOrder=[];deploymentMode="tournament";}void showTab("deployment");}
 function renderAdmin(){document.getElementById("sessionName").value=state.session;document.getElementById("courtCount").value=configuredCourts();document.getElementById("matchGenderMode").value=state.matchGenderMode||"open";document.getElementById("tournamentMode").checked=state.tournamentMode===true;document.getElementById("adminCourts").innerHTML=courtBoard();let active=state.matches.filter(m=>m.status==="playing"),up=state.matches.filter(m=>m.status==="upcoming");document.getElementById("adminMatches").innerHTML="<h3>Playing</h3>"+bracketGroupedMatchMarkup(active,true,"No active matches.")+"<h3 style='margin-top:15px'>Upcoming queue · "+up.length+"/"+queueLimit()+"</h3>"+bracketGroupedMatchMarkup(up,true,"Queue is empty.");document.getElementById("scoreEntry").innerHTML=active.length?active.map(m=>`<div class="small">${esc(bracketLabel(m.bracket))} · ${esc(m.teamA.map(id=>player(id)?.name).join(" + "))} vs ${esc(m.teamB.map(id=>player(id)?.name).join(" + "))}</div>`).join(""):'<div class="empty">Start a match to enter its score here.</div>';renderCourtDeployment();}
-function renderAll(){document.getElementById("newBracket").innerHTML=BRACKETS.map(b=>`<option value="${esc(b)}">${esc(bracketLabel(b))}</option>`).join("");let filter=document.getElementById("bracketFilter"),previousView=filter.value;filter.innerHTML=`<option value="Overall">Overall · all brackets</option>`+BRACKETS.map(b=>`<option value="${esc(b)}">${esc(bracketLabel(b))}</option>`).join("");filter.value=previousView==="Overall"||BRACKETS.includes(previousView)?previousView:"Overall";renderPublic();renderLeaderboard();renderPlayers();renderAdmin();renderTournament();renderFlex();if(!state.tournamentMode&&document.getElementById("tournament")?.classList.contains("active")){document.getElementById("tournament").classList.remove("active");document.getElementById("public").classList.add("active");document.querySelectorAll(".tab").forEach(tab=>tab.classList.toggle("active",tab.dataset.tab==="public"));}}
+function renderAll(){
+ const newBracket=document.getElementById("newBracket");
+ // Populate the add-player bracket selector once. Replacing its options on every
+ // tab render resets the organizer's chosen category to the first option (Beginner).
+ if(newBracket&&newBracket.options.length!==BRACKETS.length){
+  const previousBracket=newBracket.value;
+  newBracket.innerHTML=BRACKETS.map(b=>`<option value="${esc(b)}">${esc(bracketLabel(b))}</option>`).join("");
+  newBracket.value=BRACKETS.includes(previousBracket)?previousBracket:BRACKETS[0];
+ }
+ let filter=document.getElementById("bracketFilter"),previousView=filter.value;
+ filter.innerHTML=`<option value="Overall">Overall · all brackets</option>`+BRACKETS.map(b=>`<option value="${esc(b)}">${esc(bracketLabel(b))}</option>`).join("");
+ filter.value=previousView==="Overall"||BRACKETS.includes(previousView)?previousView:"Overall";
+ renderPublic();renderLeaderboard();renderPlayers();renderAdmin();renderTournament();renderFlex();
+ if(!state.tournamentMode&&document.getElementById("tournament")?.classList.contains("active")){
+  document.getElementById("tournament").classList.remove("active");document.getElementById("public").classList.add("active");
+  document.querySelectorAll(".tab").forEach(tab=>tab.classList.toggle("active",tab.dataset.tab==="public"));
+ }
+}
 
 
 function updateClubClock(){
